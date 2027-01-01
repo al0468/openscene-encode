@@ -30,6 +30,14 @@ export default function Home() {
 
   useEffect(() => () => { if (output) URL.revokeObjectURL(output.url); }, [output]);
 
+  // Hỏi lại trước khi rời trang nếu đang ghép hoặc chưa tải file về (Safari iOS bỏ qua).
+  useEffect(() => {
+    if (!busy && !output) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [busy, output]);
+
   function add(list: FileList | null) {
     if (!list || busy) return;
     const added = Array.from(list)
@@ -67,6 +75,7 @@ export default function Home() {
         { width, height, fps, forceEncode },
         setStatus,
       );
+      cancel(); // trả lại bộ nhớ của FFmpeg, điện thoại dễ tải lại trang khi thiếu bộ nhớ
       setOutput({ url: URL.createObjectURL(blob), size: blob.size, reencoded });
     } catch (e) {
       if (!cancelled.current) {
