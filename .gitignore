@@ -3,3 +3,4 @@ node_modules
 public/ffmpeg
 next-env.d.ts
 *.tsbuildinfo
+out
