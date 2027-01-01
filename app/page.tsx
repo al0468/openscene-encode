@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cancel, concatVideos, type Status } from "../lib/concat";
+import pkg from "../package.json";
 
-type Clip = { id: number; file: File; url: string };
-type Output = { url: string; size: number; reencoded: boolean };
+type Clip = { id: number; file: File };
+type Output = { url: string; file: File; size: number; reencoded: boolean };
 
 const SIZES = {
   "Ngang 1920×1080": [1920, 1080],
@@ -24,6 +25,7 @@ export default function Home() {
   const [output, setOutput] = useState<Output | null>(null);
   const [error, setError] = useState("");
   const [over, setOver] = useState(false);
+  const [preview, setPreview] = useState(false);
   const nextId = useRef(0);
   const cancelled = useRef(false);
   const busy = status !== null;
@@ -42,7 +44,7 @@ export default function Home() {
     if (!list || busy) return;
     const added = Array.from(list)
       .filter((f) => f.type.startsWith("video/") || /\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(f.name))
-      .map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL(file) }));
+      .map((file) => ({ id: nextId.current++, file }));
     setClips((c) => [...c, ...added]);
     setOutput(null);
     setError("");
@@ -58,7 +60,6 @@ export default function Home() {
   }
 
   function remove(clip: Clip) {
-    URL.revokeObjectURL(clip.url);
     setClips((c) => c.filter((x) => x.id !== clip.id));
     setOutput(null);
   }
@@ -68,6 +69,7 @@ export default function Home() {
     setError("");
     setOutput(null);
     setStatus({ label: "Đang bắt đầu…", ratio: 0 });
+    setPreview(false);
     const [width, height] = SIZES[size];
     try {
       const { blob, reencoded } = await concatVideos(
@@ -76,7 +78,8 @@ export default function Home() {
         setStatus,
       );
       cancel(); // trả lại bộ nhớ của FFmpeg, điện thoại dễ tải lại trang khi thiếu bộ nhớ
-      setOutput({ url: URL.createObjectURL(blob), size: blob.size, reencoded });
+      const file = new File([blob], "video-ghep.mp4", { type: "video/mp4" });
+      setOutput({ url: URL.createObjectURL(file), file, size: blob.size, reencoded });
     } catch (e) {
       if (!cancelled.current) {
         cancel(); // bộ nhớ wasm có thể đã hỏng, lần sau khởi động lại
@@ -112,7 +115,6 @@ export default function Home() {
         {clips.map((clip, i) => (
           <li key={clip.id}>
             <span>{i + 1}</span>
-            <video src={clip.url} preload="metadata" muted />
             <span className="name">
               {clip.file.name}
               <br />
@@ -159,10 +161,18 @@ export default function Home() {
       {output && (
         <div className="result">
           <p>{output.reencoded ? "Đã encode lại và ghép xong" : "Đã ghép thẳng, giữ nguyên chất lượng"} · {mb(output.size)}</p>
-          <video src={output.url} controls />
-          <a className="button primary" href={output.url} download="video-ghep.mp4">Tải về MP4</a>
+          {/* Chỉ nạp video khi người dùng bấm, để điện thoại không bị sập vì thiếu bộ nhớ. */}
+          {preview && <video src={output.url} controls playsInline />}
+          <div className="row">
+            <a className="button primary" href={output.url} download="video-ghep.mp4">Tải về MP4</a>
+            {navigator.canShare?.({ files: [output.file] }) && (
+              <button onClick={() => navigator.share({ files: [output.file] }).catch(() => {})}>Lưu / Chia sẻ</button>
+            )}
+            {!preview && <button onClick={() => setPreview(true)}>Xem thử</button>}
+          </div>
         </div>
       )}
+      <p className="muted">Phiên bản {pkg.version}</p>
     </main>
   );
 }

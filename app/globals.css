@@ -10,7 +10,6 @@ h1 { margin: 0 0 4px; }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 ol { list-style: none; padding: 0; }
 li { display: flex; gap: 12px; align-items: center; padding: 8px; margin-bottom: 8px; background: #141414; border-radius: 8px; }
-li video { width: 96px; height: 54px; object-fit: contain; background: #000; }
 .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 button, select, .button { background: #222; color: #fff; border: 1px solid #444; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; text-decoration: none; }
 button:disabled { opacity: .35; cursor: default; }
