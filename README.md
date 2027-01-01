@@ -1,18 +1,26 @@
-# openscene-encode
+# openscene-lab
 
-Website Next.js ghép 2 hay nhiều video ngay trong trình duyệt bằng ffmpeg.wasm.
+Trang web của [openscene](https://github.com/al0468/openscene): giới thiệu, tài liệu, chạy thử cảnh ngay trên trình duyệt và công cụ video.
 
 ## Chạy
 
     npm install
     npm run dev      # http://localhost:3000
+    npm run build    # tạo thư mục out/
 
-## Đưa lên mạng
+## Cập nhật khi thư viện có bản mới
 
-    npm run build    # tạo thư mục out/, đặt lên static host bất kỳ (ở gốc domain)
+    git clone https://github.com/al0468/openscene ../openscene && (cd ../openscene && npm ci --ignore-scripts)
+    npm run sync -- ../openscene
+
+Lệnh này tạo lại `public/play/openscene.js`, `public/play/fonts.css`, `public/brand/`, `content/README.md` và `data/`.
+Các file đó được commit để máy build (Vercel) không cần tải thư viện.
+
+## Thêm video lên trang chủ
+
+Sửa `data/videos.ts`.
 
 ## Giới hạn
 
-- Encode lại chạy đơn luồng nên chậm; video 1080p dài có thể mất rất lâu.
-- File kết quả nằm trong bộ nhớ trình duyệt; video lớn có thể làm tab hết bộ nhớ.
-- Xem trước trong trình duyệt phụ thuộc codec mà trình duyệt hỗ trợ.
+- Xem trước trên web không có âm thanh, motion blur và không xuất MP4.
+- Ghép video chạy bằng ffmpeg.wasm (thành phần GPL); video lớn có thể làm trình duyệt điện thoại bị sập.
