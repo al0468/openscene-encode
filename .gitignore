@@ -1,6 +1,5 @@
 node_modules
 .next
-public/ffmpeg
+out
 next-env.d.ts
 *.tsbuildinfo
-out

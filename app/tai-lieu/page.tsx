@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { Marked, type Tokens } from "marked";
+import { T } from "../../components/i18n";
 
 export const metadata: Metadata = { title: "Tài liệu" };
 
@@ -32,8 +33,8 @@ export default function Docs() {
   );
   return (
     <main className="docs">
-      <p className="muted">Tài liệu lấy từ README của thư viện (tiếng Anh).</p>
-      <article dangerouslySetInnerHTML={{ __html: html }} />
+      <p className="muted"><T k="docsNote" /></p>
+      <article lang="en" dangerouslySetInnerHTML={{ __html: html }} />
     </main>
   );
 }
