@@ -15,6 +15,7 @@ export default function Header() {
         <nav>
           <Link href="/#videos">{t.videos}</Link>
           <Link href="/tai-lieu/">{t.docs}</Link>
+          <Link href="/thu/">{t.try}</Link>
         </nav>
         <div className="actions">
           <div className="lang" role="group" aria-label={t.language}>

@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "openscene", template: "%s · openscene" },
   description: "Làm video giải thích bằng code. Make explainer videos with code.",
-  icons: { icon: "/brand/icon-dark.svg" },
+  icons: { icon: "/brand/icon.svg" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#15161a" };
 

@@ -22,7 +22,17 @@ const vi = {
   f2t: "Sinh ra để giải thích", f2: "Đồ thị, khối 3D, phân tử, ADN, mô hình vật lý và công thức có sẵn.",
   f3t: "Âm thanh tự tạo", f3: "Tiếng gõ phím, bút chì, nước, trống được tổng hợp bằng code.",
   license: "Mã nguồn mở, giấy phép MIT",
-  docsNote: "Tài liệu kỹ thuật được lấy từ README của thư viện và hiện chỉ có tiếng Anh.",
+  docsNote: "Nội dung lấy từ tài liệu của thư viện. Phần tham chiếu hiện chỉ có tiếng Anh.",
+  try: "Chạy thử",
+  tryNote: "Code chạy ngay trên máy bạn bằng openscene core. Bản xem trước không có âm thanh, motion blur và không xuất MP4.",
+  sample: "Cảnh mẫu",
+  starter: "Bắt đầu: hình lập phương",
+  run: "Chạy",
+  play: "Phát",
+  pause: "Dừng",
+  time: "Thời điểm",
+  preview: "Xem trước cảnh",
+  building: "Đang dựng cảnh…",
 };
 
 const en: typeof vi = {
@@ -45,7 +55,17 @@ const en: typeof vi = {
   f2t: "Made to explain", f2: "Graphs, 3D solids, molecules, DNA, physics models and equations are built in.",
   f3t: "Generated sound", f3: "Typing, pencil, water and drum sounds are synthesized in code.",
   license: "Open source, MIT license",
-  docsNote: "This technical documentation comes from the library's README.",
+  docsNote: "This content comes from the library's documentation.",
+  try: "Try it",
+  tryNote: "The code runs on your device with openscene core. The preview has no sound, no motion blur and no MP4 export.",
+  sample: "Example",
+  starter: "Start: a cube",
+  run: "Run",
+  play: "Play",
+  pause: "Pause",
+  time: "Time",
+  preview: "Scene preview",
+  building: "Building the scene…",
 };
 
 const dictionary = { vi, en };

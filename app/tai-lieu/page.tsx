@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { Marked, type Tokens } from "marked";
-import { T } from "../../components/i18n";
+import DocsView from "./DocsView";
 
 export const metadata: Metadata = { title: "Tài liệu" };
 
 const slug = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s/g, "-");
 
-export default function Docs() {
+function render(file: string, dir = "") {
   const seen = new Map<string, number>();
   const marked = new Marked({
     renderer: {
@@ -25,16 +25,13 @@ export default function Docs() {
       },
     },
   });
-  // README của chính thư viện (nguồn tin cậy), bỏ khối logo HTML ở đầu.
-  const markdown = readFileSync("content/README.md", "utf8").replace(/^<p align="center">[\s\S]*?<\/p>\s*/, "");
-  const html = (marked.parse(markdown) as string).replace(
-    /href="(?!https?:|#)([^"]+)"/g,
-    'href="https://github.com/al0468/openscene/blob/main/$1"',
+  // Tài liệu của chính thư viện (nguồn tin cậy), bỏ khối logo và nút chọn ngôn ngữ ở đầu.
+  const markdown = readFileSync(`content/${file}`, "utf8").replace(/^(\s*<p align="center">[\s\S]*?<\/p>)+\s*/, "");
+  return (marked.parse(markdown) as string).replace(/href="(?!https?:|#)([^"]+)"/g, (_, link: string) =>
+    link === "docs/REFERENCE.md" ? 'href="#reference"' : `href="${new URL(link, `https://github.com/al0468/openscene/blob/main/${dir}`)}"`,
   );
-  return (
-    <main className="docs">
-      <p className="muted"><T k="docsNote" /></p>
-      <article lang="en" dangerouslySetInnerHTML={{ __html: html }} />
-    </main>
-  );
+}
+
+export default function Docs() {
+  return <DocsView vi={render("README.vi.md")} en={render("README.md")} reference={render("REFERENCE.md", "docs/")} />;
 }
