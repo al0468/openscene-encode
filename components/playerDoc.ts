@@ -3,11 +3,11 @@ export default String.raw`<!doctype html>
 <meta charset="utf-8">
 <link rel="stylesheet" href="/play/fonts.css">
 <body style="margin:0;background:#000">
-<script src="/play/openscene.js"></script>
+<script src="/play/engine.js"></script>
 <script>
 // Chạy code người dùng trong iframe bị cô lập (sandbox), rồi vẽ khung hình theo yêu cầu của trang cha.
-const os = window.openscene;
-if (!os) parent.postMessage({ type: "error", message: "Không tải được thư viện openscene. Hãy tải lại trang." }, "*");
+const os = window.orus;
+if (!os) parent.postMessage({ type: "error", message: "Không tải được thư viện orus-engine. Hãy tải lại trang." }, "*");
 let scene, busy = false, next = null;
 const send = (m) => parent.postMessage(m, "*");
 const fail = (e) => send({ type: "error", message: String((e && e.message) || e) });
@@ -56,7 +56,7 @@ async function run(code) {
     if (!scene) throw new Error('Chưa có cảnh để xem. Thêm dòng  await scene.render("video.mp4");  vào cuối.');
     const options = { ...scene.stage(), pixelRatio: 1, samples: 2 };
     os.init(options);
-    await Promise.all([400, 700].map((w) => document.fonts.load(w + ' 16px "OpenScene Mono"', "aăâđêôơư ắầ")));
+    await Promise.all([400, 700].map((w) => document.fonts.load(w + ' 16px "Orus Mono"', "aăâđêôơư ắầ")));
     send({ type: "ready", duration: scene.duration, width: options.width, height: options.height });
     draw(0);
   } catch (e) { fail(e); }

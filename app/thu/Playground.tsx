@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import examples from "../../data/examples.json";
-import openscene from "../../data/openscene.json";
+import engine from "../../data/engine.json";
 import Player from "../../components/Player";
 import { useLang } from "../../components/i18n";
 
@@ -30,7 +30,7 @@ export default function Playground() {
   return (
     <main className="try">
       <h1>{t.try}</h1>
-      <p className="muted">{t.tryNote} openscene v{openscene.version}</p>
+      <p className="muted">{t.tryNote} orus-engine v{engine.version}</p>
       <div className="row">
         <select aria-label={t.sample} value={sample} onChange={(e) => { setSample(e.target.value); setCode(SAMPLES[e.target.value]); }}>
           {Object.keys(SAMPLES).map((name) => <option key={name} value={name}>{name === "starter" ? t.starter : name}</option>)}

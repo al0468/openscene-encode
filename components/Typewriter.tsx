@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Chữ gõ dần, đúng nhận diện openscene. Phần chưa gõ vẫn giữ chỗ để bố cục không nhảy. */
+/** Chữ gõ dần, đúng nhận diện Orus. Phần chưa gõ vẫn giữ chỗ để bố cục không nhảy. */
 export default function Typewriter({ text }: { text: string }) {
   const [count, setCount] = useState(text.length);
   useEffect(() => {

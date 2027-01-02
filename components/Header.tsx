@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className="top">
       <div className="bar">
-        <Link href="/" className="logo"><img src="/brand/logo-clear.png" alt="openscene" width={900} height={240} /></Link>
+        <Link href="/" className="logo"><img src="/brand/logo-clear.png" alt="Orus" width={900} height={468} /></Link>
         <nav>
           {pages.map(([href, label]) => (
             <Link key={href} href={href} aria-current={path.replace(/\/?$/, "/") === href ? "page" : undefined}>{label}</Link>

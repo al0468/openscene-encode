@@ -5,7 +5,7 @@ import { transform } from "sucrase";
 import { useLang } from "./i18n";
 import playerDoc from "./playerDoc";
 
-/** Bỏ TypeScript và các dòng import: mọi hàm của openscene đã có sẵn trong trang phát. */
+/** Bỏ TypeScript và các dòng import: mọi hàm của orus-engine đã có sẵn trong trang phát. */
 function prepare(source: string) {
   const js = transform(source, { transforms: ["typescript"] }).code;
   const aliases: string[] = [];

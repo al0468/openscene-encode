@@ -28,7 +28,7 @@ function render(file: string, dir = "") {
   // Tài liệu của chính thư viện (nguồn tin cậy), bỏ khối logo và nút chọn ngôn ngữ ở đầu.
   const markdown = readFileSync(`content/${file}`, "utf8").replace(/^(\s*<p align="center">[\s\S]*?<\/p>)+\s*/, "");
   return (marked.parse(markdown) as string).replace(/href="(?!https?:|#)([^"]+)"/g, (_, link: string) =>
-    link === "docs/REFERENCE.md" ? 'href="#reference"' : `href="${new URL(link, `https://github.com/al0468/openscene/blob/main/${dir}`)}"`,
+    link === "docs/REFERENCE.md" ? 'href="#reference"' : `href="${new URL(link, `https://github.com/al0468/orus-engine/blob/main/${dir}`)}"`,
   );
 }
 

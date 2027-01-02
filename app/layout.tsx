@@ -7,7 +7,7 @@ import { GITHUB } from "../data/links";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "openscene", template: "%s · openscene" },
+  title: { default: "Orus", template: "%s · Orus" },
   description: "Làm video giải thích bằng code. Make explainer videos with code.",
   icons: { icon: "/brand/icon.svg" },
 };
