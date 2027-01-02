@@ -1,11 +1,13 @@
-<!doctype html>
+// Trang phát nằm trong iframe. Nhúng thẳng bằng srcDoc vì máy chủ trả 404 cho file .html để trong public/.
+export default String.raw`<!doctype html>
 <meta charset="utf-8">
-<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="/play/fonts.css">
 <body style="margin:0;background:#000">
-<script src="openscene.js"></script>
+<script src="/play/openscene.js"></script>
 <script>
 // Chạy code người dùng trong iframe bị cô lập (sandbox), rồi vẽ khung hình theo yêu cầu của trang cha.
 const os = window.openscene;
+if (!os) parent.postMessage({ type: "error", message: "Không tải được thư viện openscene. Hãy tải lại trang." }, "*");
 let scene, busy = false, next = null;
 const send = (m) => parent.postMessage(m, "*");
 const fail = (e) => send({ type: "error", message: String((e && e.message) || e) });
@@ -33,7 +35,7 @@ async function run(code) {
   try {
     if (/\blatex\s*\(/.test(code)) {
       await new Promise((done, error) => {
-        const tag = Object.assign(document.createElement("script"), { src: "mathjax.js", onload: done });
+        const tag = Object.assign(document.createElement("script"), { src: "/play/mathjax.js", onload: done });
         tag.onerror = () => error(new Error("Không tải được bộ gõ công thức."));
         document.head.appendChild(tag);
       });
@@ -65,5 +67,6 @@ addEventListener("message", ({ data, source }) => {
   if (data.type === "run") run(data.code);
   if (data.type === "seek") draw(data.time);
 });
-send({ type: "boot" });
+if (os) send({ type: "boot" });
 </script>
+`;

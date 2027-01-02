@@ -1,6 +1,7 @@
 // Đóng gói thư viện openscene cho trình duyệt và chép tài liệu, ví dụ, logo vào web.
 // Dùng:  node scripts/sync-openscene.mjs ../openscene   (bản clone đã `npm install`)
 import { build } from "esbuild";
+import sharp from "sharp";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 
@@ -89,7 +90,8 @@ cpSync(join(lib, "assets/logo"), "public/brand", { recursive: true });
 const logo = readFileSync("public/brand/logo.svg", "utf8");
 const clear = logo.replace(/<rect x="-5000"[^>]*\/>/, "");
 if (clear === logo) throw new Error("Không tìm thấy nền của logo, hãy kiểm tra lại file gốc.");
-writeFileSync("public/brand/logo-clear.svg", clear);
+// Xuất sẵn PNG: iPhone vẽ bộ lọc phát sáng của SVG ở độ phân giải thấp nên logo bị nhoè.
+await sharp(Buffer.from(clear)).resize(900).png().toFile("public/brand/logo-clear.png");
 
 for (const [from, to] of [["README.md", "README.md"], ["README.vi.md", "README.vi.md"], ["docs/REFERENCE.md", "REFERENCE.md"]]) {
   cpSync(join(lib, from), join("content", to));

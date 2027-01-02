@@ -11,7 +11,7 @@ export default function Header() {
   return (
     <header className="top">
       <div className="bar">
-        <Link href="/" className="logo"><img src="/brand/logo-clear.svg" alt="openscene" width={2400} height={641} /></Link>
+        <Link href="/" className="logo"><img src="/brand/logo-clear.png" alt="openscene" width={900} height={240} /></Link>
         <nav>
           <Link href="/#videos">{t.videos}</Link>
           <Link href="/tai-lieu/">{t.docs}</Link>

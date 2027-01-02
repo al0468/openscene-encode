@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { transform } from "sucrase";
 import { useLang } from "./i18n";
+import playerDoc from "./playerDoc";
 
 /** Bỏ TypeScript và các dòng import: mọi hàm của openscene đã có sẵn trong trang phát. */
 function prepare(source: string) {
@@ -93,7 +94,7 @@ export default function Player({ code, run }: { code: string; run: number }) {
         <iframe
           key={run}
           ref={frame}
-          src="/play/player.html"
+          srcDoc={playerDoc}
           sandbox="allow-scripts"
           title={t.preview}
           style={{ width, height, transform: `scale(${scale})` }}
