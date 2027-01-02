@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siGithub, siYoutube } from "simple-icons";
 import { GITHUB, YOUTUBE } from "../data/links";
 import Icon from "./Icon";
@@ -8,14 +9,16 @@ import { useLang } from "./i18n";
 
 export default function Header() {
   const { t, lang, setLang } = useLang();
+  const path = usePathname();
+  const pages = [["/", t.home], ["/video/", t.videos], ["/tai-lieu/", t.docs], ["/thu/", t.try]] as const;
   return (
     <header className="top">
       <div className="bar">
         <Link href="/" className="logo"><img src="/brand/logo-clear.png" alt="openscene" width={900} height={240} /></Link>
         <nav>
-          <Link href="/video/">{t.videos}</Link>
-          <Link href="/tai-lieu/">{t.docs}</Link>
-          <Link href="/thu/">{t.try}</Link>
+          {pages.map(([href, label]) => (
+            <Link key={href} href={href} aria-current={path.replace(/\/?$/, "/") === href ? "page" : undefined}>{label}</Link>
+          ))}
         </nav>
         <div className="actions">
           <div className="lang" role="group" aria-label={t.language}>

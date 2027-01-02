@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const vi = {
+  home: "Trang chủ",
   videos: "Video",
   docs: "Tài liệu",
   youtube: "Kênh YouTube",
@@ -30,6 +31,7 @@ const vi = {
 };
 
 const en: typeof vi = {
+  home: "Home",
   videos: "Videos",
   docs: "Docs",
   youtube: "YouTube channel",

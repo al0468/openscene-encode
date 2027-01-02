@@ -1,6 +1,6 @@
 {
   "name": "openscene-lab",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
