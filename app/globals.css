@@ -87,3 +87,65 @@ textarea { width: 100%; margin-top: 16px; padding: 14px; background: var(--surfa
 .controls button { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 99px; padding: 6px 16px; min-width: 72px; cursor: pointer; }
 .controls input { flex: 1; min-width: 0; accent-color: var(--text); }
 .error { color: #ff8f8f; overflow-wrap: anywhere; }
+
+.intro { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.intro h1 { max-width: 760px; }
+.scroll-hint { margin-top: 40px; color: var(--muted); font-size: 14px; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+.flow { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; margin-top: 24px; align-items: start; }
+.stage { position: sticky; top: 96px; }
+.window { position: relative; height: 340px; display: grid; place-items: center; overflow: hidden; background: #000; border: 1px solid var(--line); border-radius: 14px; }
+.counter { position: absolute; top: 10px; right: 14px; color: var(--muted); font: 12px ui-monospace, Menlo, monospace; }
+.progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--text); transition: width .4s; }
+.scene { width: 100%; padding: 20px; display: grid; justify-items: center; animation: enter .45s both; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+.scene pre { margin: 0; max-width: 100%; overflow-x: auto; font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+.tracks { position: relative; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--muted); }
+.track { position: relative; width: 100%; height: 34px; margin-bottom: 8px; }
+.track i { position: absolute; top: 0; bottom: 0; overflow: hidden; white-space: nowrap; padding: 0 6px; border: 1px solid var(--text); border-radius: 8px; color: var(--text); font: 12px/32px ui-monospace, Menlo, monospace; font-style: normal; }
+.playhead { position: absolute; top: -8px; bottom: 16px; width: 2px; background: var(--text); animation: sweep 3s linear infinite; }
+@keyframes sweep { from { left: 0; } to { left: 100%; } }
+.cube { width: min(240px, 70%); fill: none; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.cube path:first-child { stroke-dasharray: 1; animation: draw 2s both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hidden-edge { stroke-dasharray: 3 3; opacity: .6; }
+.output { display: grid; justify-items: center; gap: 18px; max-width: 100%; }
+.file { padding: 8px 20px; border-radius: 99px; background: var(--text); color: var(--bg); font-weight: 600; animation: enter .5s .5s both; }
+.flow ol { list-style: none; margin: 0; padding: 0 0 20vh; }
+.flow li { min-height: 260px; padding-top: 40px; opacity: .35; transition: opacity .3s; }
+.flow li.active { opacity: 1; }
+.flow li span { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--text); border-radius: 50%; font-size: 14px; font-weight: 600; }
+.flow li h3 { margin: 12px 0 6px; font-size: 20px; }
+.flow li p { margin: 0; color: var(--muted); }
+
+.reveal.hidden { opacity: 0; transform: translateY(24px); }
+.reveal.shown { transition: opacity .6s, transform .6s; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+.tabs button { padding: 6px 16px; background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; font: 13px ui-monospace, Menlo, monospace; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.code { max-height: 380px; margin: 0; overflow: auto; padding: 18px; background: #000; border: 1px solid var(--line); border-radius: 14px; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; animation: enter .35s; }
+.features .card code, .render code { display: block; margin-top: 12px; color: var(--muted); font: 12px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.renders { margin-top: 24px; border-top: 1px solid var(--line); }
+.render { display: grid; grid-template-columns: 220px 1fr 320px; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.render h3 { margin: 0; font-size: 16px; }
+.render p { margin: 0; color: var(--muted); font-size: 15px; }
+.render code { margin: 0; }
+.facts { color: var(--muted); padding-left: 20px; margin-top: 24px; }
+.center .lead { margin: 0 auto; }
+.center .buttons { justify-content: center; }
+
+@media (max-width: 820px) {
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .stage { top: 103px; z-index: 2; background: var(--bg); padding: 8px 0; }
+  .window { height: 240px; }
+  .scene { padding: 16px 12px; }
+  .scene pre { font-size: 12px; }
+  .track i { padding: 0 3px; font-size: 10.5px; }
+  .flow li { min-height: 210px; padding-top: 24px; }
+  .render { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene, .file, .code, .scroll-hint, .playhead, .cube path:first-child { animation: none; }
+  .reveal.hidden { opacity: 1; transform: none; }
+}

@@ -13,7 +13,7 @@ export default function Header() {
       <div className="bar">
         <Link href="/" className="logo"><img src="/brand/logo-clear.png" alt="openscene" width={900} height={240} /></Link>
         <nav>
-          <Link href="/#videos">{t.videos}</Link>
+          <Link href="/video/">{t.videos}</Link>
           <Link href="/tai-lieu/">{t.docs}</Link>
           <Link href="/thu/">{t.try}</Link>
         </nav>
